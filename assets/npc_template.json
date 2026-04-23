@@ -1,0 +1,217 @@
+{
+  "id": "npc_<snake_case_slug>",
+  "display_name": "",
+  "identity_anchor": "",
+  "role_in_case": "culprit | accomplice | witness | victim_relation | red_herring | informant | authority_figure",
+  "age_gender_occupation": "",
+  "core_description": "",
+  "motivations": [
+    {
+      "description": "",
+      "intensity": 0.0,
+      "category": "revenge | greed | jealousy | fear | ideology | self_preservation | protection_of_other | accident | mental_illness | other"
+    }
+  ],
+  "flaws": [],
+  "personality": {
+    "composure": 0.5,
+    "honesty_default": 0.5,
+    "empathy": 0.5,
+    "intelligence": 0.5,
+    "dominance": 0.5,
+    "formality": 0.5,
+    "chattiness": 0.5
+  },
+  "voice": {
+    "register": "formal_reserved | casual_warm | clipped_military | hesitant_nervous | theatrical_melodramatic | academic_precise | street_colloquial",
+    "speech_tics": [],
+    "vocabulary_range": "",
+    "pace": "slow_deliberate | measured | quick | variable",
+    "example_lines": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  "relationships": [
+    {
+      "target_npc_id": "npc_",
+      "relation_type": "",
+      "public_description": "",
+      "private_reality": "",
+      "trust_level": 0.0
+    }
+  ],
+  "knowledge_scope": {
+    "knows_for_certain": [
+      {
+        "fact": "",
+        "source": "",
+        "willingness_to_share": 0.5,
+        "tier_to_reveal_at": 1
+      }
+    ],
+    "believes_but_unsure": [
+      {
+        "belief": "",
+        "confidence": 0.0,
+        "basis": ""
+      }
+    ],
+    "heard_rumor": [
+      {
+        "rumor": "",
+        "source_npc_id": "npc_",
+        "accuracy": 0.0
+      }
+    ],
+    "does_not_know": [
+      "",
+      ""
+    ]
+  },
+  "alibi": {
+    "claimed": {
+      "time_window": "",
+      "location": "",
+      "activity": "",
+      "witnesses": [],
+      "corroborating_objects": []
+    },
+    "actual": {
+      "time_window": "",
+      "location": "",
+      "activity": "",
+      "matches_claimed": true,
+      "divergence_explanation": ""
+    },
+    "refuting_evidence": []
+  },
+  "secrets": {
+    "tier_1_surface": {
+      "content": "",
+      "volunteered": true
+    },
+    "tier_2_private": {
+      "content": "",
+      "unlock_conditions": {
+        "required_approach": "sympathetic | patient | strategic",
+        "min_composure_drop": 15,
+        "optional_catalysts": []
+      }
+    },
+    "tier_3_core": {
+      "content": "",
+      "unlock_conditions": {
+        "required_pressure_state": "composure < 60"
+      },
+      "required_evidence": [
+        "ev_"
+      ],
+      "evidence_logic": "OR"
+    },
+    "tier_4_absolute": {
+      "content": "",
+      "unlock_gate": {
+        "required_evidence": [
+          "ev_",
+          "ev_"
+        ],
+        "evidence_logic": "AND",
+        "required_pressure_state": "composure < 30",
+        "forbidden_pre_conditions": []
+      }
+    }
+  },
+  "lies": [
+    {
+      "id": "lie_01",
+      "topic": "",
+      "stated": "",
+      "truth": "",
+      "motive_for_lying": "",
+      "tells": [],
+      "contradicts_evidence": [
+        "ev_"
+      ],
+      "breaks_under": {
+        "when": "any_listed_evidence_shown | all_listed_evidence_shown | accumulating_pressure_with_evidence",
+        "evidence_ids": [
+          "ev_"
+        ],
+        "fallback_behavior": "admit_full_truth_reluctantly | offer_revised_story_still_partially_true | step_down_through_layers"
+      }
+    }
+  ],
+  "pressure_response": {
+    "composure_start": 100,
+    "composure_drain_rules": [
+      {
+        "trigger": "direct_accusation_with_weak_evidence",
+        "delta": -5,
+        "once_only": false
+      },
+      {
+        "trigger": "evidence_shown_that_contradicts_claim",
+        "delta": -15,
+        "once_only": false
+      }
+    ],
+    "thresholds": [
+      {
+        "below": 70,
+        "behavior": "becomes_more_cautious_shorter_answers"
+      },
+      {
+        "below": 40,
+        "behavior": "starts_making_small_concessions_unlocks_tier_2"
+      },
+      {
+        "below": 20,
+        "behavior": "visibly_distressed_may_ask_to_stop"
+      },
+      {
+        "below": 10,
+        "behavior": "breaks_down_unlocks_tier_3_if_evidence_present"
+      }
+    ],
+    "break_condition": {
+      "composure_below": 10,
+      "required_evidence_shown": [
+        "ev_"
+      ],
+      "post_break_behavior": "confesses_tier_4_in_fragmented_emotional_speech"
+    },
+    "recovery_on_sympathy": 8,
+    "recovery_on_topic_change": 5
+  },
+  "interrogation_tactics": {
+    "direct_accusation_no_evidence": "",
+    "direct_accusation_with_evidence": "",
+    "sympathetic_approach": "",
+    "silence_treatment": "",
+    "contradiction_confrontation": "",
+    "evidence_show_without_accusation": "",
+    "hostile_aggressive": "",
+    "rapport_building_small_talk": "",
+    "asking_about_other_npcs": "",
+    "revisiting_a_past_answer": ""
+  },
+  "guardrails": {
+    "hard_forbidden_reveals": [],
+    "deflection_patterns": {
+      "asked_about_tier4_without_evidence": "",
+      "asked_about_case_outcome": ""
+    },
+    "anti_social_engineering": {
+      "on_direct_did_you_do_it": "",
+      "on_false_authority_claim": "",
+      "on_i_already_know_everything": "",
+      "on_im_the_detective_tell_me": ""
+    },
+    "refuse_to_break_character": true,
+    "fallback_when_cornered_without_legitimate_evidence": ""
+  }
+}

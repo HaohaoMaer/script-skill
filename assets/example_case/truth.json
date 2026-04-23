@@ -1,0 +1,923 @@
+{
+  "case_id": "hanakawa_20250421",
+  "title": "花川庵的最后一碗茶",
+  "locked_at": "2026-04-19T08:30:00Z",
+  "schema_version": 1,
+  "_locked": true,
+  "setting": {
+    "era": "2025 年 4 月下旬, 现代",
+    "location": "日本京都东山区, 花川庵(一间百年历史的私人茶室, 面向少量熟客和外国客人)",
+    "atmosphere": "春寒料峭, 石庭苔藓刚回春, 室内焚沉香, 门窗纸张仍是冬季的厚款",
+    "time_span": "案发当日 13:30 - 次日清晨 07:00"
+  },
+  "victim": {
+    "id": "victim_suzuki",
+    "name": "铃木宏太郎",
+    "demographics": "63 岁, 男, 京都大学文学部名誉教授, 日本茶道史权威",
+    "public_persona": "温和学者, 对茶道有近乎宗教性的虔诚; 近年常带海外学生拜访花川庵",
+    "hidden_layer": "私下里对学生林睿不当施压, 暗示给出通过论文答辩需要某种'交换'。铃木同时是花川庵创始人花川家族 30 年前一起诋毁事件的幕后推手之一(当时以学术权威身份否定了花川家的流派正统性, 导致花川家族社会地位一落千丈)。",
+    "cause_of_harm": "乌头碱中毒(从日本附子碱 aconitine 中提取的毒素), 以浓茶粉碎掩盖苦味混入抹茶中",
+    "time_of_harm": "2025-04-21 约 16:20-16:50 (饮茶-发作窗口)",
+    "place_of_harm": "花川庵主茶室",
+    "discovered_by": "花川健一(茶室主人)",
+    "discovered_at": "2025-04-21 17:15"
+  },
+  "culprits": [
+    {
+      "npc_id": "npc_hanakawa",
+      "role": "mastermind",
+      "share_of_responsibility": 0.85,
+      "acted_under_duress": false
+    },
+    {
+      "npc_id": "npc_student_lin",
+      "role": "unaware_enabler",
+      "share_of_responsibility": 0.15,
+      "acted_under_duress": false,
+      "notes": "林睿不知情地提供了关键时机信息(铃木下午 16 点到访), 但并未参与投毒、也不知情。法律上不构成共犯。"
+    }
+  ],
+  "motive": {
+    "primary_category": "sunk_cost_resentment",
+    "secondary_categories": [
+      "protection_of_other",
+      "twisted_honor"
+    ],
+    "one_line_summary": "花川健一因 30 年前铃木参与诋毁花川家族茶道流派正统性导致家业衰败, 加上近日得知铃木正以同样手段逼迫学生林睿, 累积多年的怨恨在当天被触发。",
+    "backstory": "1995 年, 铃木宏太郎作为京都茶道史学会评议员之一, 署名否定了花川家所代表的'东山小流'的正统性, 将其划为'旁门'。花川家从此无法获得主流学术认可, 花川健一的父亲因此抑郁自尽。花川健一接过茶庵, 30 年维持表面礼节, 但心中从未忘记。2025 年 4 月中旬, 花川偶然从林睿口中得知铃木正以同样'学术权威'身份施压学生, 甚至试探性提出不正当要求。这对花川而言是历史重演, 他决定此人不能再活着利用这种权力。",
+    "contributing_factors": [
+      "花川父亲自杀周年临近(4 月 28 日是父亲忌日)",
+      "花川本人心脏旧疾医师半年前告知预期寿命有限, '现在不做, 就没机会了'的心态",
+      "林睿的哭诉成为最后触发点",
+      "花川的职业让他恰好具备配制和隐藏附子碱的条件(茶庵后院有药草园, 早年研习药茶传统)"
+    ],
+    "why_not_simpler_alternative": "学术申诉 30 年前已做过一次, 被压下; 公开举报则没有近期实证只有 30 年前旧账。林睿拒绝公开投诉(她的学术前途会毁掉)。暴露铃木对林睿的施压需要林睿出面, 而这是花川拒绝让她承担的。所以花川选择了独自承担。"
+  },
+  "method": {
+    "summary": "花川在前日晚间从茶庵后院药草园采附子根, 自制 aconitine 粗提取液。案发当日 15:00 准备茶会时, 在铃木专用的'常客用茶盏'底部预置极少量(约 1.5mg), 以抹茶粉覆盖。茶会中铃木自取粉匙搅拌饮用。花川本人未饮用同批茶(借口'胃寒, 主人敬客应专注服务'), 也为林睿、寡妇佐藤准备了干净的分批茶盏。",
+    "steps": [
+      {
+        "order": 1,
+        "time": "2025-04-20 20:00",
+        "actor_npc_id": "npc_hanakawa",
+        "action": "后院药草园采附子根两枚",
+        "location": "花川庵后院",
+        "produces_evidence": [
+          "ev_005_garden_disturbance"
+        ],
+        "dependencies": []
+      },
+      {
+        "order": 2,
+        "time": "2025-04-20 22:00-24:00",
+        "actor_npc_id": "npc_hanakawa",
+        "action": "地下储藏室加热乙醇提取 aconitine",
+        "location": "花川庵地下储藏室",
+        "produces_evidence": [
+          "ev_006_alcohol_purchase",
+          "ev_012_basement_residue"
+        ],
+        "dependencies": [
+          1
+        ]
+      },
+      {
+        "order": 3,
+        "time": "2025-04-21 15:00",
+        "actor_npc_id": "npc_hanakawa",
+        "action": "在铃木专用茶盏内底预置毒液, 覆盖干燥抹茶粉",
+        "location": "花川庵茶室准备间",
+        "produces_evidence": [
+          "ev_003_chawan_residue"
+        ],
+        "dependencies": [
+          2
+        ]
+      },
+      {
+        "order": 4,
+        "time": "2025-04-21 16:20",
+        "actor_npc_id": "npc_hanakawa",
+        "action": "主持茶会, 按传统让铃木自取粉匙, 自搅自饮",
+        "location": "花川庵主茶室",
+        "produces_evidence": [
+          "ev_001_guest_book",
+          "ev_002_cctv_entrance"
+        ],
+        "dependencies": [
+          3
+        ]
+      },
+      {
+        "order": 5,
+        "time": "2025-04-21 16:50",
+        "actor_npc_id": "victim_suzuki",
+        "action": "饮茶约 20 分钟后, 开始出现麻痹、心律不齐, 起身走向洗手间途中倒下",
+        "location": "花川庵主茶室至走廊",
+        "produces_evidence": [
+          "ev_004_position_of_body"
+        ],
+        "dependencies": [
+          4
+        ]
+      }
+    ],
+    "cover_up_actions": [
+      {
+        "order": 1,
+        "time": "2025-04-21 16:55-17:10",
+        "actor_npc_id": "npc_hanakawa",
+        "action": "宣布茶会紧急中止, 将林睿、佐藤、记者引至前庭等急救; 在叫救护车前 3 分钟独自回到茶室用预备的清水涮茶碗一次(未能完全清除残留)",
+        "success_level": "partial",
+        "remaining_evidence": [
+          "ev_003_chawan_residue"
+        ]
+      },
+      {
+        "order": 2,
+        "time": "2025-04-21 17:15",
+        "actor_npc_id": "npc_hanakawa",
+        "action": "正式报警, 在警方到达时保持'主人发现客人不适'的反应模式",
+        "success_level": "complete",
+        "remaining_evidence": []
+      },
+      {
+        "order": 3,
+        "time": "2025-04-22 01:00",
+        "actor_npc_id": "npc_hanakawa",
+        "action": "警方离开后, 试图清理地下储藏室, 但乙醇挥发残留已渗入木质工作台",
+        "success_level": "partial",
+        "remaining_evidence": [
+          "ev_012_basement_residue"
+        ]
+      }
+    ],
+    "weapon_or_instrument": "乌头碱溶液(自制, 约 1.5mg aconitine, 致死量约 1-2mg)",
+    "disposal_of_weapon": "剩余毒液倒入茶庵后山溪水, 容器洗净后放回地下储藏室(但乙醇痕迹残留)"
+  },
+  "timeline": [
+    {
+      "timestamp": "2025-04-20 20:00",
+      "event": "花川进入后院药草园, 采附子根",
+      "location": "花川庵后院",
+      "participants": [
+        "npc_hanakawa"
+      ],
+      "public_knowledge": false,
+      "related_evidence_ids": [
+        "ev_005_garden_disturbance"
+      ]
+    },
+    {
+      "timestamp": "2025-04-20 22:15",
+      "event": "花川从便利店购买高浓度乙醇",
+      "location": "东山区 Family Mart",
+      "participants": [
+        "npc_hanakawa"
+      ],
+      "public_knowledge": false,
+      "related_evidence_ids": [
+        "ev_006_alcohol_purchase"
+      ]
+    },
+    {
+      "timestamp": "2025-04-21 09:30",
+      "event": "林睿致电花川, 预约下午茶会, 表达想退学",
+      "location": "电话",
+      "participants": [
+        "npc_hanakawa",
+        "npc_student_lin"
+      ],
+      "public_knowledge": false,
+      "related_evidence_ids": [
+        "ev_007_phone_log"
+      ]
+    },
+    {
+      "timestamp": "2025-04-21 10:00",
+      "event": "管家佐伯到茶庵做例行清洁, 注意到主茶室准备间门锁了",
+      "location": "花川庵",
+      "participants": [
+        "npc_hanakawa",
+        "npc_housekeeper"
+      ],
+      "public_knowledge": false,
+      "related_evidence_ids": [
+        "ev_011_housekeeper_observation"
+      ]
+    },
+    {
+      "timestamp": "2025-04-21 13:30",
+      "event": "寡妇佐藤抵达茶庵(早到, 临时约好)",
+      "location": "花川庵",
+      "participants": [
+        "npc_hanakawa",
+        "npc_widow_sato"
+      ],
+      "public_knowledge": true,
+      "related_evidence_ids": [
+        "ev_001_guest_book"
+      ]
+    },
+    {
+      "timestamp": "2025-04-21 15:00",
+      "event": "花川在铃木专用茶盏内底预置毒液",
+      "location": "花川庵准备间",
+      "participants": [
+        "npc_hanakawa"
+      ],
+      "public_knowledge": false,
+      "related_evidence_ids": [
+        "ev_003_chawan_residue"
+      ]
+    },
+    {
+      "timestamp": "2025-04-21 15:45",
+      "event": "记者雨宫到访, 采访预约",
+      "location": "花川庵玄关",
+      "participants": [
+        "npc_journalist",
+        "npc_hanakawa"
+      ],
+      "public_knowledge": true,
+      "related_evidence_ids": [
+        "ev_002_cctv_entrance"
+      ]
+    },
+    {
+      "timestamp": "2025-04-21 16:00",
+      "event": "铃木宏太郎与林睿到达",
+      "location": "花川庵玄关",
+      "participants": [
+        "victim_suzuki",
+        "npc_student_lin"
+      ],
+      "public_knowledge": true,
+      "related_evidence_ids": [
+        "ev_001_guest_book",
+        "ev_002_cctv_entrance"
+      ]
+    },
+    {
+      "timestamp": "2025-04-21 16:20",
+      "event": "茶会正式开始, 花川点茶、分茶",
+      "location": "主茶室",
+      "participants": [
+        "npc_hanakawa",
+        "victim_suzuki",
+        "npc_student_lin",
+        "npc_widow_sato",
+        "npc_journalist"
+      ],
+      "public_knowledge": true,
+      "related_evidence_ids": []
+    },
+    {
+      "timestamp": "2025-04-21 16:40",
+      "event": "铃木饮下第二碗茶, 花川以'胃寒'为由自己不饮",
+      "location": "主茶室",
+      "participants": [
+        "npc_hanakawa",
+        "victim_suzuki",
+        "npc_student_lin",
+        "npc_widow_sato",
+        "npc_journalist"
+      ],
+      "public_knowledge": true,
+      "related_evidence_ids": []
+    },
+    {
+      "timestamp": "2025-04-21 16:50",
+      "event": "铃木起身欲去洗手间, 在走廊倒下",
+      "location": "主茶室至走廊",
+      "participants": [
+        "victim_suzuki"
+      ],
+      "public_knowledge": true,
+      "related_evidence_ids": [
+        "ev_004_position_of_body"
+      ]
+    },
+    {
+      "timestamp": "2025-04-21 16:55",
+      "event": "花川将其他人带至前庭, 独自回茶室'确认情况'",
+      "location": "茶室与前庭",
+      "participants": [
+        "npc_hanakawa",
+        "npc_student_lin",
+        "npc_widow_sato",
+        "npc_journalist"
+      ],
+      "public_knowledge": false,
+      "related_evidence_ids": []
+    },
+    {
+      "timestamp": "2025-04-21 17:15",
+      "event": "花川拨打急救电话, 铃木已无呼吸",
+      "location": "花川庵",
+      "participants": [
+        "npc_hanakawa"
+      ],
+      "public_knowledge": true,
+      "related_evidence_ids": []
+    },
+    {
+      "timestamp": "2025-04-21 19:30",
+      "event": "京都府警到场, 现场保存; 管家佐伯被电话召回",
+      "location": "花川庵",
+      "participants": [
+        "npc_hanakawa",
+        "npc_housekeeper"
+      ],
+      "public_knowledge": true,
+      "related_evidence_ids": []
+    },
+    {
+      "timestamp": "2025-04-22 01:00",
+      "event": "警方暂时离开, 花川下到地下储藏室清理(不完全)",
+      "location": "花川庵地下",
+      "participants": [
+        "npc_hanakawa"
+      ],
+      "public_knowledge": false,
+      "related_evidence_ids": [
+        "ev_012_basement_residue"
+      ]
+    },
+    {
+      "timestamp": "2025-04-22 07:00",
+      "event": "玩家(侦探/调查顾问)抵达, 案件调查开始",
+      "location": "花川庵",
+      "participants": [
+        "player"
+      ],
+      "public_knowledge": true,
+      "related_evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001_guest_book",
+      "name": "茶庵访客登记簿",
+      "description": "4 月 21 日一页记录了:13:30 佐藤夫人、15:45 雨宫记者、16:00 铃木教授+林睿。字体一致,应为花川本人所写。",
+      "type": "document",
+      "discoverable_at": {
+        "location": "花川庵玄关登记台",
+        "requires_action": "search",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_timeline",
+          "strength": "strong",
+          "interpretation": "确认所有 NPC 在场时间"
+        }
+      ],
+      "classification": "neutral_context",
+      "unlocks_npc_tiers": [],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 1
+      }
+    },
+    {
+      "id": "ev_002_cctv_entrance",
+      "name": "茶庵玄关 CCTV 记录",
+      "description": "16:00 铃木与林睿抵达, 林睿神情紧张; 17:15 花川出门拨打急救电话时神情镇定——比发现客人突发事件应有的反应略冷静。",
+      "type": "electronic",
+      "discoverable_at": {
+        "location": "花川庵玄关摄像头录像",
+        "requires_action": "examine",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_culprit_identity",
+          "strength": "weak",
+          "interpretation": "花川反应异常冷静, 与'震惊的主人'不匹配"
+        },
+        {
+          "target_conclusion_id": "concl_timeline",
+          "strength": "strong",
+          "interpretation": "确认到达和报警时间"
+        }
+      ],
+      "classification": "truth_lead",
+      "unlocks_npc_tiers": [],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 1
+      }
+    },
+    {
+      "id": "ev_003_chawan_residue",
+      "name": "铃木专用茶盏残留物化验",
+      "description": "法医检出茶盏内底有被不完全洗净的 aconitine 痕迹。浓度极低但确凿。其他四人茶盏均无。",
+      "type": "forensic_report",
+      "discoverable_at": {
+        "location": "警方提取的证物, 需要通过官方渠道调阅报告",
+        "requires_action": "request_report",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_method",
+          "strength": "strong",
+          "interpretation": "确认毒物种类和投毒途径"
+        },
+        {
+          "target_conclusion_id": "concl_culprit_identity",
+          "strength": "medium",
+          "interpretation": "单独为铃木准备的茶盏有毒, 指向有分茶权力的人"
+        }
+      ],
+      "classification": "truth_lead",
+      "unlocks_npc_tiers": [
+        {
+          "npc_id": "npc_hanakawa",
+          "tier_unlocked": 3,
+          "mechanism": "shown_during_interrogation"
+        }
+      ],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 2
+      }
+    },
+    {
+      "id": "ev_004_position_of_body",
+      "name": "尸体位置记录",
+      "description": "铃木倒下位置在主茶室与走廊之间,他当时正朝洗手间方向移动。尸位与急救到达时被移动过的迹象不符。",
+      "type": "physical",
+      "discoverable_at": {
+        "location": "现场照片",
+        "requires_action": "examine",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_timeline",
+          "strength": "medium",
+          "interpretation": "中毒发作到倒下约 30 分钟, 符合 aconitine 口服吸收窗口"
+        }
+      ],
+      "classification": "neutral_context",
+      "unlocks_npc_tiers": [],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 1
+      }
+    },
+    {
+      "id": "ev_005_garden_disturbance",
+      "name": "后院药草园扰动痕迹",
+      "description": "后院一块'药用草本'区域的附子植株(两株)基部被挖过, 挖痕是近两天内的。花川声称没有采药, 管家佐伯也没碰过这片区域。",
+      "type": "physical",
+      "discoverable_at": {
+        "location": "花川庵后院",
+        "requires_action": "search_ground",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_method",
+          "strength": "strong",
+          "interpretation": "毒物来源确认为本地药草园"
+        },
+        {
+          "target_conclusion_id": "concl_culprit_identity",
+          "strength": "medium",
+          "interpretation": "只有花川和佐伯能自由出入这片区域, 佐伯否认"
+        }
+      ],
+      "classification": "truth_lead",
+      "unlocks_npc_tiers": [
+        {
+          "npc_id": "npc_hanakawa",
+          "tier_unlocked": 3,
+          "mechanism": "shown_during_interrogation"
+        }
+      ],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 2
+      }
+    },
+    {
+      "id": "ev_006_alcohol_purchase",
+      "name": "便利店购买高浓度乙醇记录",
+      "description": "4 月 20 日 22:15, 花川庵附近便利店 CCTV 拍到花川健一购买 95% 医用乙醇 500ml。店员记得花川说是'消毒地下储藏室'。",
+      "type": "electronic",
+      "discoverable_at": {
+        "location": "附近便利店 CCTV 和购买记录",
+        "requires_action": "request_footage",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_method",
+          "strength": "medium",
+          "interpretation": "乙醇是 aconitine 提取的常用溶剂"
+        }
+      ],
+      "classification": "truth_lead",
+      "unlocks_npc_tiers": [],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 2
+      }
+    },
+    {
+      "id": "ev_007_phone_log",
+      "name": "林睿手机通话记录",
+      "description": "4 月 21 日 09:30 林睿拨打花川的电话, 通话 18 分钟。林睿另有多条未发出的短信草稿, 均提到'想退学'、'铃木老师要求'。",
+      "type": "electronic",
+      "discoverable_at": {
+        "location": "林睿手机(经她同意调阅)",
+        "requires_action": "request_phone_data",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_motive",
+          "strength": "strong",
+          "interpretation": "林睿当日早晨向花川倾诉铃木施压, 这是花川的最后触发点"
+        }
+      ],
+      "classification": "truth_lead",
+      "unlocks_npc_tiers": [
+        {
+          "npc_id": "npc_student_lin",
+          "tier_unlocked": 2,
+          "mechanism": "shown_during_interrogation"
+        }
+      ],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 2
+      }
+    },
+    {
+      "id": "ev_008_widow_insurance",
+      "name": "铃木寿险受益人变更记录",
+      "description": "两个月前铃木将寿险第一受益人从'妻子佐藤'改为'京都大学教育基金'。佐藤签字知情, 但有不同意的书面附注。",
+      "type": "document",
+      "discoverable_at": {
+        "location": "铃木律师事务所",
+        "requires_action": "request_document",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "rh_widow_motive",
+          "strength": "medium",
+          "interpretation": "看似给佐藤动机, 实际佐藤已签字接受"
+        }
+      ],
+      "classification": "red_herring",
+      "unlocks_npc_tiers": [],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 3
+      }
+    },
+    {
+      "id": "ev_009_widow_alibi_confirmed",
+      "name": "佐藤 13:30-16:00 alibi 验证",
+      "description": "佐藤在茶会前与花川单独喝茶 90 分钟(她早到), 聊的是铃木的身体状况。15:00 后她去茶庵后方的小花园散步, 被管家佐伯瞥见一次。",
+      "type": "testimony",
+      "discoverable_at": {
+        "location": "管家佐伯 + 佐藤本人",
+        "requires_action": "interrogate",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "rh_widow_motive",
+          "strength": "strong",
+          "interpretation": "佐藤没有接触过铃木茶盏的机会"
+        }
+      ],
+      "classification": "truth_lead",
+      "unlocks_npc_tiers": [],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 2
+      }
+    },
+    {
+      "id": "ev_010_journalist_recording",
+      "name": "记者雨宫的录音",
+      "description": "雨宫暗录了整个茶会, 录音中可听见 16:40 花川以'今日胃寒'为由婉拒了自己那盏茶——这是茶道主人点完茶后罕见的。",
+      "type": "electronic",
+      "discoverable_at": {
+        "location": "雨宫手机",
+        "requires_action": "request_recording",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_culprit_identity",
+          "strength": "strong",
+          "interpretation": "花川清楚哪碗茶有毒所以拒饮"
+        },
+        {
+          "target_conclusion_id": "concl_timeline",
+          "strength": "strong",
+          "interpretation": "录音精确锁定 16:40 花川拒饮的时刻, 是毒发倒推的关键时间锚"
+        }
+      ],
+      "classification": "truth_lead",
+      "unlocks_npc_tiers": [
+        {
+          "npc_id": "npc_hanakawa",
+          "tier_unlocked": 4,
+          "mechanism": "shown_during_interrogation"
+        }
+      ],
+      "fairness_check": {
+        "reachable_without_guessing": false,
+        "min_steps_from_start": 2,
+        "depends_on_player_specifically_asking_about": "是否有人录音 / 向记者询问素材"
+      }
+    },
+    {
+      "id": "ev_011_housekeeper_observation",
+      "name": "管家佐伯的证词",
+      "description": "佐伯陈述 4 月 21 日上午 10 点到茶庵做例行清洁时, 主茶室准备间门被上锁——这在他 20 年服务中是第一次。佐伯当时没追问。",
+      "type": "testimony",
+      "discoverable_at": {
+        "location": "管家本人",
+        "requires_action": "interrogate",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_culprit_identity",
+          "strength": "medium",
+          "interpretation": "花川在准备茶会前有一段锁门的独处时间"
+        },
+        {
+          "target_conclusion_id": "concl_motive",
+          "strength": "weak",
+          "interpretation": "10 点锁门说明花川早有预谋, 与一时冲动不符——暗示长期积累的动机"
+        },
+        {
+          "target_conclusion_id": "concl_timeline",
+          "strength": "medium",
+          "interpretation": "上午 10 点的锁门事件确立了花川当日独处操作的早段时间轴"
+        }
+      ],
+      "classification": "truth_lead",
+      "unlocks_npc_tiers": [],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 1
+      }
+    },
+    {
+      "id": "ev_012_basement_residue",
+      "name": "地下储藏室残留分析",
+      "description": "地下储藏室木质工作台上有 aconitine 微量残留, 以及乙醇溶剂挥发后的气相残迹。清理痕迹明显但不彻底。",
+      "type": "forensic_report",
+      "discoverable_at": {
+        "location": "花川庵地下室",
+        "requires_action": "forensic_search",
+        "prerequisite_evidence": [
+          "ev_006_alcohol_purchase"
+        ]
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_method",
+          "strength": "strong",
+          "interpretation": "确认毒物提取地点就是茶庵本身"
+        },
+        {
+          "target_conclusion_id": "concl_culprit_identity",
+          "strength": "strong",
+          "interpretation": "地下室只有花川有钥匙"
+        }
+      ],
+      "classification": "truth_lead",
+      "unlocks_npc_tiers": [
+        {
+          "npc_id": "npc_hanakawa",
+          "tier_unlocked": 4,
+          "mechanism": "shown_during_interrogation"
+        }
+      ],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 3
+      }
+    },
+    {
+      "id": "ev_013_old_news_clipping",
+      "name": "1995 年报纸剪报",
+      "description": "一份保存在花川书房书架深处的旧报纸剪报, 报道了 1995 年京都茶道史学会对'东山小流'的非正统裁定, 署名评议员之一是铃木宏太郎。剪报边缘被反复摩挲。",
+      "type": "document",
+      "discoverable_at": {
+        "location": "花川书房",
+        "requires_action": "thorough_search",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_motive",
+          "strength": "strong",
+          "interpretation": "确认 30 年前的怨恨源"
+        }
+      ],
+      "classification": "truth_lead",
+      "unlocks_npc_tiers": [
+        {
+          "npc_id": "npc_hanakawa",
+          "tier_unlocked": 3,
+          "mechanism": "shown_during_interrogation"
+        }
+      ],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 2
+      }
+    }
+  ],
+  "core_conclusions": [
+    {
+      "id": "concl_culprit_identity",
+      "statement": "花川健一是凶手",
+      "required_for_verdict": true,
+      "weight_in_rubric": 0.35,
+      "clues_pointing_to_it": [
+        "ev_010_journalist_recording",
+        "ev_012_basement_residue",
+        "ev_003_chawan_residue",
+        "ev_011_housekeeper_observation",
+        "ev_002_cctv_entrance"
+      ]
+    },
+    {
+      "id": "concl_motive",
+      "statement": "积年的复仇(花川家 30 年前被铃木诋毁)叠加保护林睿的触发",
+      "required_for_verdict": true,
+      "weight_in_rubric": 0.25,
+      "clues_pointing_to_it": [
+        "ev_013_old_news_clipping",
+        "ev_007_phone_log",
+        "ev_011_housekeeper_observation"
+      ]
+    },
+    {
+      "id": "concl_method",
+      "statement": "自制乌头碱(aconitine)混入铃木专用茶盏",
+      "required_for_verdict": true,
+      "weight_in_rubric": 0.2,
+      "clues_pointing_to_it": [
+        "ev_003_chawan_residue",
+        "ev_005_garden_disturbance",
+        "ev_006_alcohol_purchase",
+        "ev_012_basement_residue"
+      ]
+    },
+    {
+      "id": "concl_timeline",
+      "statement": "投毒准备发生在 15:00 独处的锁门时段; 毒发在 16:40-16:50 饮茶后约 20 分钟",
+      "required_for_verdict": false,
+      "weight_in_rubric": 0.1,
+      "clues_pointing_to_it": [
+        "ev_011_housekeeper_observation",
+        "ev_004_position_of_body",
+        "ev_010_journalist_recording"
+      ]
+    }
+  ],
+  "red_herrings": [
+    {
+      "id": "rh_widow_motive",
+      "consists_of_evidence": [
+        "ev_008_widow_insurance"
+      ],
+      "implicates_npc": "npc_widow_sato",
+      "appears_to_indicate": "佐藤因寿险受益人变更从她本人改为大学基金而愤怒, 可能为继承/保险金报复铃木",
+      "actual_explanation": "佐藤两月前就签字同意变更, 她的书面附注是对金额分配细节的不同意, 不是反对变更本身。她与铃木感情已趋平淡但无杀意, 早到茶会是想与花川谈铃木的健康(铃木高血压加重)",
+      "resolvable_by": [
+        "ev_009_widow_alibi_confirmed"
+      ]
+    },
+    {
+      "id": "rh_student_suspicion",
+      "consists_of_evidence": [
+        "ev_007_phone_log"
+      ],
+      "implicates_npc": "npc_student_lin",
+      "appears_to_indicate": "林睿受铃木施压, 愿意退学也要摆脱——她当天早上给花川打电话可能是串通投毒",
+      "actual_explanation": "林睿只是向花川倾诉, 并不知道花川会采取行动。她当天的紧张和愧疚是真实的, 但她没有参与投毒。电话内容是'想退学', 不是'想杀他'。",
+      "resolvable_by": [
+        "ev_003_chawan_residue",
+        "ev_010_journalist_recording"
+      ]
+    }
+  ],
+  "npc_refs": [
+    "npc_hanakawa",
+    "npc_widow_sato",
+    "npc_student_lin",
+    "npc_journalist",
+    "npc_housekeeper"
+  ],
+  "judgement_rubric": {
+    "core_questions": [
+      {
+        "id": "q_culprit",
+        "question": "谁是凶手?",
+        "correct_answer": "npc_hanakawa",
+        "acceptable_variants": [
+          "花川",
+          "花川健一",
+          "茶庵主人",
+          "the tea master Hanakawa"
+        ],
+        "weight": 0.35,
+        "scoring_method": "exact_match",
+        "required_evidence_to_justify": [
+          "ev_010_journalist_recording",
+          "ev_012_basement_residue"
+        ]
+      },
+      {
+        "id": "q_motive",
+        "question": "花川的作案动机是什么?",
+        "correct_answer": "花川因 1995 年铃木参与诋毁花川家族茶道流派正统性、间接导致父亲抑郁自尽的旧恨, 加上当天得知铃木正以同样手段施压学生林睿, 累积多年怨恨被触发",
+        "acceptable_variants": [
+          "对家族 30 年前被铃木诋毁的复仇",
+          "保护林睿 + 家族旧恨",
+          "sunk-cost resentment"
+        ],
+        "weight": 0.25,
+        "scoring_method": "semantic_similarity",
+        "required_evidence_to_justify": [
+          "ev_013_old_news_clipping",
+          "ev_007_phone_log"
+        ]
+      },
+      {
+        "id": "q_method",
+        "question": "具体作案手法是什么?",
+        "correct_answer": "花川在前日从后院药草园采附子根, 用乙醇提取 aconitine, 案发前 15:00 锁门独处时在铃木专用茶盏内底预置毒液并以抹茶粉覆盖; 茶会中自己以'胃寒'为由不饮",
+        "acceptable_variants": [
+          "aconitine poisoning in Suzuki's personal chawan",
+          "乌头碱投毒"
+        ],
+        "weight": 0.2,
+        "scoring_method": "rubric_llm",
+        "required_evidence_to_justify": [
+          "ev_003_chawan_residue",
+          "ev_012_basement_residue",
+          "ev_005_garden_disturbance"
+        ]
+      },
+      {
+        "id": "q_timeline",
+        "question": "关键时间点?",
+        "correct_answer": "投毒: 15:00 独处锁门时; 饮茶: 16:20-16:40; 毒发: 16:50",
+        "acceptable_variants": [],
+        "weight": 0.1,
+        "scoring_method": "keyword_coverage",
+        "required_evidence_to_justify": [
+          "ev_011_housekeeper_observation",
+          "ev_004_position_of_body"
+        ]
+      },
+      {
+        "id": "q_red_herring_avoidance",
+        "question": "是否错误指控了佐藤夫人或林睿?",
+        "correct_answer": "正确排除(佐藤有不在投毒时段接触茶盏的机会; 林睿不知情)",
+        "acceptable_variants": [],
+        "weight": 0.1,
+        "scoring_method": "semantic_similarity",
+        "required_evidence_to_justify": [
+          "ev_009_widow_alibi_confirmed",
+          "ev_010_journalist_recording"
+        ]
+      }
+    ],
+    "scoring_weights": {
+      "culprit_id": 0.35,
+      "motive": 0.25,
+      "method": 0.2,
+      "timeline": 0.1,
+      "evidence_citation": 0.05,
+      "avoided_red_herrings": 0.05
+    },
+    "pass_threshold": 0.7,
+    "partial_credit_rules": [
+      "正确指出花川但未引用 ev_010 或 ev_012: 70% 凶手分",
+      "动机只说'复仇'未提家族旧事: 40% 动机分",
+      "method 只说'毒杀'未指出乌头碱: 50% method 分",
+      "错误指控佐藤或林睿: 红鲱鱼分直接扣光, 凶手分另扣 20%"
+    ]
+  },
+  "epilogue_resonance": "警车驶离时, 花川没有回头。管家佐伯一个人站在玄关, 手里攥着那张 1995 年的剪报——是花川在被带走前塞给他的, 只说了一句'这个要留着, 替我爹留着'。石庭里的苔藓刚回春。茶庵的门在春寒里被风推得轻轻一响, 像一个叹息。",
+  "author_notes": "本案以 Higashino 的'sunk-cost + 保护他人'双层动机结构为核心。花川的行为在法律上是一级谋杀, 但在玩家/读者的情感上应有复杂的共鸣——他的复仇不是冷血算计, 而是 30 年忍耐后的一次决断。林睿作为'unaware_enabler'(无意触发者)这一设定, 让她的道德位置值得探讨: 她的倾诉本身是无辜的, 但结果并非她所预见。这种'无心之人推了最后一下'的设置是社会派侦探小说的典型伦理问题。"
+}

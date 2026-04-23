@@ -1,0 +1,196 @@
+{
+  "case_id": "",
+  "title": "",
+  "locked_at": "",
+  "schema_version": 1,
+  "_locked": false,
+
+  "setting": {
+    "era": "",
+    "location": "",
+    "atmosphere": "",
+    "time_span": ""
+  },
+
+  "victim": {
+    "id": "victim_",
+    "name": "",
+    "demographics": "",
+    "public_persona": "",
+    "hidden_layer": "",
+    "cause_of_harm": "",
+    "time_of_harm": "",
+    "place_of_harm": "",
+    "discovered_by": "",
+    "discovered_at": ""
+  },
+
+  "culprits": [
+    {
+      "npc_id": "npc_",
+      "role": "mastermind | executor | accomplice | instigator | accessory",
+      "share_of_responsibility": 1.0,
+      "acted_under_duress": false
+    }
+  ],
+
+  "motive": {
+    "primary_category": "revenge | greed | jealousy | fear | ideology | self_preservation | protection_of_other | accident | mental_illness | other",
+    "one_line_summary": "",
+    "backstory": "",
+    "contributing_factors": [],
+    "why_not_simpler_alternative": ""
+  },
+
+  "method": {
+    "summary": "",
+    "steps": [
+      {
+        "order": 1,
+        "time": "",
+        "actor_npc_id": "npc_",
+        "action": "",
+        "location": "",
+        "produces_evidence": ["ev_"],
+        "dependencies": []
+      }
+    ],
+    "cover_up_actions": [
+      {
+        "order": 1,
+        "time": "",
+        "actor_npc_id": "npc_",
+        "action": "",
+        "success_level": "complete | partial | failed",
+        "remaining_evidence": ["ev_"]
+      }
+    ],
+    "weapon_or_instrument": "",
+    "disposal_of_weapon": ""
+  },
+
+  "timeline": [
+    {
+      "timestamp": "",
+      "event": "",
+      "location": "",
+      "participants": [],
+      "public_knowledge": false,
+      "related_evidence_ids": []
+    }
+  ],
+
+  "evidence": [
+    {
+      "id": "ev_001",
+      "name": "",
+      "description": "",
+      "type": "physical | testimony | document | electronic | environmental | forensic_report",
+      "discoverable_at": {
+        "location": "",
+        "requires_action": "",
+        "prerequisite_evidence": []
+      },
+      "points_to": [
+        {
+          "target_conclusion_id": "concl_",
+          "strength": "strong | medium | weak | corroborative",
+          "interpretation": ""
+        }
+      ],
+      "classification": "truth_lead | red_herring | neutral_context | misleading_but_innocent",
+      "unlocks_npc_tiers": [],
+      "fairness_check": {
+        "reachable_without_guessing": true,
+        "min_steps_from_start": 1
+      }
+    }
+  ],
+
+  "core_conclusions": [
+    {
+      "id": "concl_culprit_identity",
+      "statement": "",
+      "required_for_verdict": true,
+      "weight_in_rubric": 0.35,
+      "clues_pointing_to_it": ["ev_", "ev_", "ev_"]
+    },
+    {
+      "id": "concl_motive",
+      "statement": "",
+      "required_for_verdict": true,
+      "weight_in_rubric": 0.25,
+      "clues_pointing_to_it": ["ev_", "ev_", "ev_"]
+    },
+    {
+      "id": "concl_method",
+      "statement": "",
+      "required_for_verdict": true,
+      "weight_in_rubric": 0.20,
+      "clues_pointing_to_it": ["ev_", "ev_", "ev_"]
+    }
+  ],
+
+  "red_herrings": [
+    {
+      "id": "rh_001",
+      "consists_of_evidence": ["ev_", "ev_"],
+      "implicates_npc": "npc_",
+      "appears_to_indicate": "",
+      "actual_explanation": "",
+      "resolvable_by": ["ev_"]
+    }
+  ],
+
+  "npc_refs": ["npc_"],
+
+  "judgement_rubric": {
+    "core_questions": [
+      {
+        "id": "q_culprit",
+        "question": "",
+        "correct_answer": "npc_",
+        "acceptable_variants": [],
+        "weight": 0.35,
+        "scoring_method": "exact_match | semantic_similarity | rubric_llm | keyword_coverage",
+        "required_evidence_to_justify": ["ev_", "ev_"]
+      },
+      {
+        "id": "q_motive",
+        "question": "",
+        "correct_answer": "",
+        "acceptable_variants": [],
+        "weight": 0.25,
+        "scoring_method": "semantic_similarity",
+        "required_evidence_to_justify": ["ev_"]
+      },
+      {
+        "id": "q_method",
+        "question": "",
+        "correct_answer": "",
+        "acceptable_variants": [],
+        "weight": 0.20,
+        "scoring_method": "rubric_llm",
+        "required_evidence_to_justify": ["ev_"]
+      }
+    ],
+    "scoring_weights": {
+      "culprit_id": 0.35,
+      "motive": 0.25,
+      "method": 0.20,
+      "timeline": 0.10,
+      "evidence_citation": 0.05,
+      "avoided_red_herrings": 0.05
+    },
+    "pass_threshold": 0.7,
+    "partial_credit_rules": [
+      "Naming accomplice but not mastermind: 40% of culprit weight",
+      "Correct culprit without evidence citation: 70% of culprit weight",
+      "Falling for red herring but later correcting: 50% penalty on avoided_red_herrings only"
+    ]
+  },
+
+  "epilogue_resonance": "",
+
+  "author_notes": ""
+}
